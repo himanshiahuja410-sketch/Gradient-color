@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient color selector</title>
+    <style>
+        body{
+            height: 100vh;
+            width: 100vw;
+            background-image: linear-gradient(to right, #5c91e5, #983fc6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        
+           
+        }
+        section{
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+       
+        #myButton{
+            background-color: #5c91e5;
+            border-radius: 15px;
+            color: white;
+            padding: 8px 25px 8px 25px;
+            margin: 10px;
+            box-shadow: 3px 3px 15px 2px #555151;
+        }
+        #myButton2{
+            background-color: #983fc6;
+            border-radius: 15px;
+            color: white;
+            padding: 8px 25px 8px 25px;
+             margin: 10px;
+             box-shadow: 3px 3px 15px 2px #555151;
+        }
+        h2{
+            color: white;
+            font-weight: 400;
+            font-size: large;
+           margin: 20px 10px 20px 45px;
+        }
+        .copyCode{
+            width: 50vw;
+            height: 10vh;
+            border-left: 3px solid white;
+            
+            background-image: linear-gradient(to right, rgb(92, 145, 229), rgb(152, 63, 198));
+            padding: 5px;
+        
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div>
+            <button id="myButton">#5c91e5</button>
+            <button id="myButton2" >#983fc6</button>
+            
+        </div>
+        <h2>Copy your code here</h2>
+        <div class="copyCode">
+            background-image: linear-gradient(to right, rgb(92, 145, 229), rgb(152, 63, 198))
+        </div>
+    </section>
+    <script>
+        let myButton  = document.getElementById("myButton");
+        let myButton2  = document.getElementById("myButton2");
+        let copyDiv = document.querySelector(".copyCode");
+        let rgb1 = "#5c91e5";
+        let rgb2 = "#983fc6";
+
+        const hexValues = () => {
+             let myHexaValues = "0123456789abcdef";
+            let colors = "#";
+            for(let i=0; i<6; i++) {
+               colors = colors + myHexaValues[Math.floor(Math.random() * 16)];
+            }
+            return colors;
+
+        };
+
+        const handleButton = () => {
+         rgb1 = hexValues();
+           console.log(rgb1);
+           myButton.innerText = rgb1; 
+           document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+           copyDiv.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+           copyDiv.innerHTML = `background-image: linear-gradient(to right, ${rgb1}, ${rgb2})`;
+        };
+        const handleButton2 = () => {
+         rgb2 = hexValues();
+           console.log(rgb2);
+            myButton2.innerText = rgb2; 
+           document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+           copyDiv.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+           copyDiv.innerHTML = `background-image: linear-gradient(to right, ${rgb1}, ${rgb2})`;
+        };
+
+        myButton.addEventListener("click", handleButton);
+        myButton2.addEventListener("click", handleButton2);
+
+        copyDiv.addEventListener("click", () => {
+          navigator.clipboard.writeText(copyDiv.innerText);  
+        });
+    </script>
+</body>
+</html>
